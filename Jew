@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TomatoHub | Expert Growing & AI Care</title>
+    <style>
+        /* Modern CSS Design */
+        :root {
+            --primary: #e63946;
+            --secondary: #2a9d8f;
+            --dark: #1d3557;
+            --light: #f1faee;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 10%;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .variety-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 5px solid var(--secondary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* AI Assistant Interface */
+        #ai-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 320px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+        }
+
+        .ai-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-window {
+            height: 250px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #fafafa;
+            font-size: 14px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .bot { background: #eee; align-self: flex-start; }
+        .user { background: var(--primary); color: white; align-self: flex-end; margin-left: auto; }
+
+        .ai-input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        #send-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-left: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍅 TomatoHub</h1>
+    <p>Your AI-Powered Guide to Growing the Perfect Tomato</p>
+</header>
+
+<div class="container">
+    <div class="hero-section">
+        <h2>Growing Success Starts Here</h2>
+        <p>Whether you're dealing with early blight or just looking for the best heirloom varieties, our community and AI assistant have you covered.</p>
+    </div>
+
+    <div class="variety-grid">
+        <div class="card">
+            <h3>Cherry Tomatoes</h3>
+            <p>Fast-growing, sweet, and perfect for small garden spaces or containers.</p>
+        </div>
+        <div class="card">
+            <h3>Beefsteak</h3>
+            <p>The heavyweights of the garden. Ideal for slicing and sandwiches.</p>
+        </div>
+        <div class="card">
+            <h3>Roma</h3>
+            <p>Meaty and low in moisture—the gold standard for home-made sauces.</p>
+        </div>
+    </div>
+</div>
+
+<!-- AI ASSISTANT WIDGET -->
+<div id="ai-widget">
+    <div class="ai-header">
+        <span>🍅 Tomato Expert AI</span>
+    </div>
+    <div id="chat-window">
+        <div class="message bot">Hello! I'm your Tomato Expert. Ask me anything about soil, pests, or varieties!</div>
+    </div>
+    <div class="ai-input-area">
+        <input type="text" id="user-input" placeholder="Ask about your tomatoes...">
+        <button id="send-btn">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // Simple AI Knowledge Base
+    const tomatoKnowledge = {
+        "yellow": "Yellow leaves often mean overwatering or a nitrogen deficiency. Check the soil moisture!",
+        "pest": "For aphids or hornworms, try neem oil or introducing ladybugs to your garden.",
+        "water": "Tomatoes love deep watering at the base. Avoid getting the leaves wet to prevent fungus.",
+        "soil": "Use well-draining soil with a pH between 6.0 and 6.8 for the best results.",
+        "sun": "Tomatoes need at least 6-8 hours of full sun every day."
+    };
+
+    function addMessage(text, sender) {
+        const div = document.createElement('div');
+        div.className = `message ${sender}`;
+        div.innerText = text;
+        chatWindow.appendChild(div);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function processAIResponse(input) {
+        const lowerInput = input.toLowerCase();
+        let response = "That's a great question! I'm still learning, but try asking about 'watering', 'yellow leaves', or 'sunlight'.";
+
+        for (let key in tomatoKnowledge) {
+            if (lowerInput.includes(key)) {
+                response = tomatoKnowledge[key];
+                break;
+            }
+        }
+        
+        setTimeout(() => addMessage(response, 'bot'), 600);
+    }
+
+    sendBtn.onclick = () => {
+        const text = userInput.value;
+        if (text.trim()) {
+            addMessage(text, 'user');
+            userInput.value = '';
+            processAIResponse(text);
+        }
+    };
+
+    // Allow Enter key to send
+    userInput.addEventListener("keypress", (event) => {
+        if (event.key === "Enter") sendBtn.click();
+    });
+</script>
+
+</body>
+</html>
